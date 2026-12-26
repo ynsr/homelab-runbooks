@@ -4,12 +4,14 @@ A Linux host running V2rayA installs a `prerouting` netfilter hook (`chain tp_pr
 
 ## Packet Flow
 
-```text
-LAN client
-  -> MikroTik (mangle PBR: mark-routing -> routing table with gateway=<v2raya-lan-ip>)
-  -> Linux V2rayA host (inet v2raya tp_pre -> redirect/tproxy -> Xray/v2ray core)
-  -> Upstream proxy / direct WAN
+```mermaid
+flowchart LR
+    C["LAN Client"] --> M["MikroTik (mangle PBR)"]
+    M -->|"gateway = v2raya-lan-ip"| R["Linux V2rayA Host (tp_pre)"]
+    R --> W["Upstream Proxy / Direct WAN"]
 ```
+
+For a copy-pasteable RouterOS 7.24 setup (same subnet with `srcnat` masquerade and Netwatch failover), see [05-routeros-pbr-example.md](05-routeros-pbr-example.md). For UDP/QUIC forwarding, see [06-v2raya-tproxy-and-udp.md](06-v2raya-tproxy-and-udp.md).
 
 ## Deployment Options
 
