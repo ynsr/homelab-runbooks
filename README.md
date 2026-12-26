@@ -4,6 +4,7 @@ Technical notes on running V2rayA transparent proxy alongside MikroTik/RouterOS 
 
 ## Contents
 
+- [00 — Networking Glossary (VPNs, Transparent Proxy & Policy Routing)](docs/00-networking-glossary.md)
 - [01 — Using V2rayA as a MikroTik / RouterOS Upstream Gateway](docs/01-mikrotik-v2raya-gateway.md)
 - [02 — Why V2rayA Local DNS Fails to Resolve `*.ts.net`](docs/02-v2raya-dns-and-tailscale.md)
 - [03 — Debugging Tailscale Funnel with V2rayA Transparent Proxy](docs/03-tailscale-funnel-debugging.md)
@@ -15,6 +16,7 @@ Technical notes on running V2rayA transparent proxy alongside MikroTik/RouterOS 
 
 | Symptom | Document |
 | :--- | :--- |
+| Unfamiliar networking terms (`tproxy`, `fwmark`, `rp_filter`, `DERP`, etc.) | [00-networking-glossary.md](docs/00-networking-glossary.md) |
 | Planning a MikroTik side-router using V2rayA | [01-mikrotik-v2raya-gateway.md](docs/01-mikrotik-v2raya-gateway.md) |
 | Copy-pasteable RouterOS 7.24 PBR config (same subnet + failover) | [05-routeros-pbr-example.md](docs/05-routeros-pbr-example.md) |
 | UDP / QUIC / HTTP3 forwarding with V2rayA `tproxy` | [06-v2raya-tproxy-and-udp.md](docs/06-v2raya-tproxy-and-udp.md) |
