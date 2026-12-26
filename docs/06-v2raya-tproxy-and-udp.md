@@ -30,13 +30,16 @@ flowchart TD
    lsmod | grep -i tproxy
    ```
    *(If `nft_tproxy` is unavailable, keep V2rayA in `redirect` mode or verify your Armbian/Debian kernel config.)*
-2. **Ensure forwarding and loose reverse-path filtering are enabled** (`/etc/sysctl.d/99-v2raya-router.conf`):
+2. **Ensure forwarding and loose reverse-path filtering are enabled** (`/etc/sysctl.d/99-v2raya-router.conf`, or just `99-ip-forward.conf` if `rp_filter=2` is already set):
    ```ini
    net.ipv4.ip_forward=1
    net.ipv4.conf.all.rp_filter=2
    net.ipv4.conf.default.rp_filter=2
    ```
-   Apply with `sudo sysctl --system`.
+   Quick one-liner for IP forwarding only (also clears Tailscale's *"Subnet routing is enabled, but IP forwarding is disabled"* warning):
+   ```bash
+   printf 'net.ipv4.ip_forward=1\n' | sudo tee /etc/sysctl.d/99-ip-forward.conf >/dev/null && sudo sysctl --system | grep ip_forward
+   ```
 3. **Exclude VPN / Tailscale interfaces BEFORE switching:**
    In the V2rayA Web UI, ensure `tailscale*`, `wg*`, and `tun*` are excluded. Because `tproxy` intercepts UDP, forgetting this breaks WireGuard UDP (`:41641`) and Tailscale STUN/DERP.
 4. **Enable `tproxy` in V2rayA Web UI:**
@@ -65,4 +68,28 @@ curl --http3-only -sS -I https://cloudflare-quic.com | head -n 5
 dig @1.1.1.1 +short example.com
 ```
 
-If HTTP/3 times out while TCP HTTPS works, check that your upstream proxy node supports UDP forwarding (e.g., Xray/VLESS/Trojan UDP relay enabled) and that no firewall rule drops UDP `443`.
+If HTTP/3 times out while TCP HTTPS works, see below.
+
+## Why QUIC / HTTP/3 Times Out Even When TCP Works
+
+- **TCP** carries traditional HTTPS (**HTTP/1.1**, **HTTP/2**).
+- **UDP** carries **HTTP/3 (QUIC)**, VoIP, online games, and standard DNS.
+
+In **`redirect` mode**, V2rayA intercepts TCP only, so UDP never enters the proxy core. In **`tproxy` mode**, V2rayA intercepts **both TCP and UDP** and forwards them to your upstream proxy server.
+
+Even when your local `tproxy` setup is completely correct, UDP/QUIC can still time out if the **upstream side** only relays TCP:
+- Shadowsocks without UDP relay (`-u`) enabled
+- A VPS firewall blocking outbound UDP
+- A protocol, CDN, or transport layer that drops or throttles UDP
+
+**Result:** Normal TCP sites load instantly, while `curl --http3-only` (UDP `443`) hangs until timeout.
+
+### Workaround: Force Fast Fallback to TCP (HTTP/2)
+
+If your upstream VPS drops UDP or QUIC feels sluggish in `tproxy` mode, add this rule in V2rayA **RoutingA**:
+
+```text
+protocol(quic)->block
+```
+
+Browsers immediately fall back to fast TCP (HTTP/2) instead of stalling on UDP timeouts.
