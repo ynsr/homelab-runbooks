@@ -1,3 +1,14 @@
+---
+title: "V2rayA Core, DNS Module & DPI Troubleshooting"
+category: proxy
+tags: [v2raya, xray-core, vless, dns, doh, dpi, tls, troubleshooting]
+symptoms:
+  - "v2raya_core exit 23 (vless without TLS or other encryption is prohibited)"
+  - "Core version mismatch / 127.2.0.17:53: connection refused with V2RAYA_V2RAY_BIN"
+  - "via dispatcher: io: read/write on closed pipe / DoH SERVFAIL"
+  - "connection reset by peer / first record does not look like a TLS handshake (DPI)"
+---
+
 # V2rayA Core, DNS Module & DPI Troubleshooting
 
 Common failure modes when running `v2rayA 2.5.18` (`v2raya_core` based on `xray-core 26.10.31`) behind ISP DPI and poisoned local DNS.

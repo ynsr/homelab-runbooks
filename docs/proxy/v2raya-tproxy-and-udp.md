@@ -1,3 +1,13 @@
+---
+title: "V2rayA tproxy Mode for UDP & QUIC Forwarding"
+category: proxy
+tags: [v2raya, tproxy, udp, quic, http3, nftables, ip-rule, nanopi-r6s]
+symptoms:
+  - "UDP / QUIC / HTTP3 not forwarding in V2rayA redirect mode"
+  - "Setting up V2rayA tproxy mode with nft_tproxy and policy routing"
+  - "Excluding Tailscale / WireGuard UDP ports from tproxy"
+---
+
 # V2rayA `tproxy` Mode for UDP & QUIC Forwarding
 
 V2rayA's default `redirect` mode handles TCP (plus port `53` DNS) only. On a side-router such as a NanoPi R6S, switching to `tproxy` mode lets V2rayA transparently proxy both TCP and UDP traffic (QUIC/HTTP3, VoIP, gaming, STUN).

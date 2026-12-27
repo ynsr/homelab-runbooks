@@ -1,3 +1,13 @@
+---
+title: "Networking Glossary (VPNs, Transparent Proxy & Policy Routing)"
+category: foundations
+tags: [glossary, networking, tproxy, fwmark, pbr, rp-filter, tailscale, derp, nftables]
+symptoms:
+  - "Unfamiliar networking terms (tproxy, fwmark, prerouting, rp_filter, DERP)"
+  - "Difference between redirect mode and tproxy mode"
+  - "Difference between nft_tproxy and xt_TPROXY"
+---
+
 # Networking Glossary (VPNs, Transparent Proxy & Policy Routing)
 
 Plain-English definitions for the Linux, MikroTik, V2rayA, and Tailscale terms used across this repository.

@@ -1,3 +1,13 @@
+---
+title: "Debugging Tailscale Funnel with V2rayA Transparent Proxy"
+category: networking
+tags: [tailscale, funnel, v2raya, derp, nftables, debugging, proxy]
+symptoms:
+  - "Remote DEADLINE_EXCEEDED / CONNECTION_CLOSED on Tailscale Funnel"
+  - "open-conn-track: timeout (... => 127.0.0.1:52345) or ts-input drops"
+  - "tailscaled reports Online: false behind stale proxy port"
+---
+
 # Debugging Tailscale Funnel with V2rayA Transparent Proxy
 
 Isolate failures **bottom-up**: local service → local Tailscale Serve → `tailscaled` DERP/proxy → V2rayA `nftables`/DNS.

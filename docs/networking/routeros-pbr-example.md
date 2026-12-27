@@ -1,3 +1,13 @@
+---
+title: "RouterOS 7.24 PBR Example: NanoPi R6S Same-Subnet Side-Router"
+category: networking
+tags: [mikrotik, routeros, pbr, nanopi-r6s, v2raya, srcnat, netwatch, failover]
+symptoms:
+  - "Copy-pasteable RouterOS 7.24 PBR config (same subnet + failover)"
+  - "Asymmetric routing or conntrack drops with same-subnet side-router"
+  - "Automatic failover when NanoPi R6S is detached"
+---
+
 # RouterOS 7.24 PBR Example: NanoPi R6S Same-Subnet Side-Router
 
 Copy-pasteable MikroTik RouterOS 7.24 configuration for routing selected LAN clients through a NanoPi R6S running V2rayA on the **same L2 subnet** (`192.168.88.0/24`), without changing V2rayA's DNS settings and with automatic failover when the R6S is detached.

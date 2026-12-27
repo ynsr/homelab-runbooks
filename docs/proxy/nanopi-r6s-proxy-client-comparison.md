@@ -1,3 +1,13 @@
+---
+title: "NanoPi R6S (Armbian) Proxy Client Comparison & Safety Limits"
+category: proxy
+tags: [nanopi-r6s, armbian, proxy, v2raya, mihomo, sing-box, dae, passwall, tproxy, tun]
+symptoms:
+  - "Choosing a proxy client (v2rayA vs mihomo vs sing-box vs dae vs PassWall)"
+  - "Comparing tproxy vs tun for split routing on ARM64"
+  - "Preventing ARM CPU stalls on NanoPi R6S"
+---
+
 # NanoPi R6S (Armbian) Proxy Client Comparison & Safety Limits
 
 Decision notes for running a single headless proxy client on a **NanoPi R6S** as a MikroTik Policy-Based Routing (PBR) side-router.

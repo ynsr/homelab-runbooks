@@ -1,3 +1,13 @@
+---
+title: "Using V2rayA as a MikroTik / RouterOS Upstream Gateway"
+category: networking
+tags: [mikrotik, routeros, v2raya, pbr, side-router, gateway, nftables]
+symptoms:
+  - "Planning a MikroTik side-router using V2rayA"
+  - "LAN-wide DNS breakage when forwarding DNS to V2rayA"
+  - "Choosing between dedicated SBC side-router, laptop, and RouterOS container"
+---
+
 # Using V2rayA as a MikroTik / RouterOS Upstream Gateway
 
 A Linux host running V2rayA installs a `prerouting` netfilter hook (`chain tp_pre` in `table inet v2raya`), so it can operate as a transparent proxy side-router for a MikroTik / RouterOS network.

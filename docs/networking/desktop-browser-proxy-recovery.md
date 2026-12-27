@@ -1,3 +1,13 @@
+---
+title: "Desktop Browser Proxy Lockout & Port Migration"
+category: networking
+tags: [gnome, browser, proxy, v2rayn, v2raya, ports, desktop]
+symptoms:
+  - "Browser hangs on http://localhost:2017/ after leaving v2rayN"
+  - "GNOME system proxy ignore-hosts malformed after v2rayN"
+  - "Moving local proxy ports (e.g., 20172 <-> 10808)"
+---
+
 # Desktop Browser Proxy Lockout & Port Migration
 
 ## Browser Hangs on `http://localhost:2017/` After Leaving `v2rayN`

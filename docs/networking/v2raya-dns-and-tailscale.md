@@ -1,3 +1,13 @@
+---
+title: "Why V2rayA Local DNS Fails to Resolve *.ts.net"
+category: networking
+tags: [v2raya, dns, tailscale, magicdns, ts-net, resolv-conf, sni]
+symptoms:
+  - "*.ts.net fails DNS lookup or returns ~5s unexpected eof locally"
+  - "/etc/resolv.conf overwritten (dns-fight)"
+  - "TLS connect error unexpected eof while reading with curl --resolve"
+---
+
 # Why V2rayA Local DNS Fails to Resolve `*.ts.net`
 
 V2rayA intercepts port `53` traffic (`chain dns_redirect` → `:52353`) and points `/etc/resolv.conf` at `127.2.0.17`. Under its default split-DNS configuration, `*.ts.net` lookups frequently fail or trigger misleading TLS errors locally.
