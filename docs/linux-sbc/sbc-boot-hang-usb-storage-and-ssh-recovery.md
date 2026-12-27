@@ -163,3 +163,22 @@ kbdinteractiveauthentication no
 ```
 
 Always confirm key-based login in a **separate** SSH command (`ssh -o BatchMode=yes ... 'echo ok'`) before closing your current session.
+
+### Temporarily re-enabling password authentication
+
+If you need temporary SSH password login (e.g., during local bench recovery):
+
+```bash
+sed -i 's/^PasswordAuthentication no$/PasswordAuthentication yes/' /etc/ssh/sshd_config
+rm -f /etc/ssh/sshd_config.d/99-key-only.conf
+sshd -t && (systemctl reload ssh || systemctl reload sshd)
+sshd -T | grep -iE '^(passwordauthentication|kbdinteractiveauthentication|permitrootlogin) '
+```
+
+Test with:
+
+```bash
+ssh -o PubkeyAuthentication=no root@<device-ip>
+```
+
+Re-disable `PasswordAuthentication` afterward if the device uses a simple console password.
