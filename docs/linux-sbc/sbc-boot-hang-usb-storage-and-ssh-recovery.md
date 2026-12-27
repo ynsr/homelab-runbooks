@@ -70,6 +70,23 @@ ip -6 neigh show dev <iface>
 ssh root@fe80::<link-local>%<iface>
 ```
 
+**IPv4 fallback (if `<iface>` has no `fe80::` address):**
+
+Add a temporary unused IP in the SBC's static subnet on the laptop's Ethernet interface:
+
+```bash
+sudo ip addr add 192.168.88.250/24 dev <iface>
+ssh root@<device-ip>
+```
+
+Remove it after reconnecting the SBC to the router:
+
+```bash
+sudo ip addr del 192.168.88.250/24 dev <iface>
+```
+
+> **Note:** A `169.254.x.x` address shown by `ip addr` on `<iface>` is the **laptop's own** APIPA address, not the SBC's IP. SSHing to it connects to your laptop instead of the SBC.
+
 ## 3. Preventing Boot Lockouts (`fstab` + Docker Guard)
 
 ### Make external mounts non-blocking in `/etc/fstab`
