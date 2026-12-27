@@ -11,6 +11,7 @@ Technical notes on running V2rayA transparent proxy alongside MikroTik/RouterOS 
 - [04 — Desktop Browser Proxy Lockout & Port Migration](docs/04-desktop-browser-proxy-recovery.md)
 - [05 — RouterOS 7.24 PBR Example: NanoPi R6S Same-Subnet Side-Router](docs/05-routeros-pbr-example.md)
 - [06 — V2rayA `tproxy` Mode for UDP & QUIC Forwarding](docs/06-v2raya-tproxy-and-udp.md)
+- [07 — V2rayA Core, DNS Module & DPI Troubleshooting](docs/07-v2raya-core-dns-and-dpi-troubleshooting.md)
 
 ## Quick Symptom Lookup
 
@@ -26,6 +27,10 @@ Technical notes on running V2rayA transparent proxy alongside MikroTik/RouterOS 
 | `open-conn-track: timeout (... => 127.0.0.1:52345)` or `ts-input` drops | [03-tailscale-funnel-debugging.md](docs/03-tailscale-funnel-debugging.md) |
 | Browser hangs on `http://localhost:2017/` after leaving `v2rayN` | [04-desktop-browser-proxy-recovery.md](docs/04-desktop-browser-proxy-recovery.md) |
 | Moving local proxy ports (e.g., `20172` ↔ `10808`) | [04-desktop-browser-proxy-recovery.md](docs/04-desktop-browser-proxy-recovery.md) |
+| `v2raya_core` exit 23 (`vless without TLS or other encryption is prohibited`) | [07-v2raya-core-dns-and-dpi-troubleshooting.md](docs/07-v2raya-core-dns-and-dpi-troubleshooting.md) |
+| `Core version mismatch` / `127.2.0.17:53: connection refused` with `V2RAYA_V2RAY_BIN` | [07-v2raya-core-dns-and-dpi-troubleshooting.md](docs/07-v2raya-core-dns-and-dpi-troubleshooting.md) |
+| `via dispatcher: io: read/write on closed pipe` / DoH `SERVFAIL` (poisoned bootstrap) | [07-v2raya-core-dns-and-dpi-troubleshooting.md](docs/07-v2raya-core-dns-and-dpi-troubleshooting.md) |
+| `connection reset by peer` / `first record does not look like a TLS handshake` (DPI) | [07-v2raya-core-dns-and-dpi-troubleshooting.md](docs/07-v2raya-core-dns-and-dpi-troubleshooting.md) |
 
 ## License
 
