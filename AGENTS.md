@@ -36,4 +36,5 @@ Use placeholders (`<YOUR_VPS_IP>`, `<host>.ts.net`, `<ts-ip>`, `<uuid>`, `<iface
 - Include compact YAML frontmatter (`title`, `category`, `tags`, `symptoms`) on new runbooks so agents can match them quickly.
 - Keep docs minimal, direct, and scannable (no marketing language).
 - Check that relative Markdown links resolve before committing.
+- This repo is an Obsidian vault configured for relative Markdown links (`useMarkdownLinks: true`); keep standard `[text](relative/path.md)` links (avoid `[[wikilinks]]`) and do not commit `.obsidian/workspace*.json`.
 - Quote Mermaid node labels that contain parentheses, brackets, or special characters, and avoid raw `<angle-bracket>` tags inside labels.
