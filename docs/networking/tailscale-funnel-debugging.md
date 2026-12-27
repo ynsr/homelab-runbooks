@@ -34,7 +34,7 @@ sudo systemctl daemon-reload && sudo systemctl restart tailscaled
 | Remote `DEADLINE_EXCEEDED` / `CONNECTION_CLOSED` | `tailscaled` proxy port mismatch or V2rayA `tp_rule` hijack | Check Layers 3–4 and interface exclusions |
 | `open-conn-track: timeout (... => 127.0.0.1:52345)` | `tailscale*` traffic redirected into V2rayA | Exclude `tailscale*` in V2rayA Web UI |
 | Drops in `ts-input` (`100.64.0.0/10` not via `tailscale0`) | Redirected Tailscale traffic returns off-interface | Exclude `tailscale*` in V2rayA Web UI |
-| `/etc/resolv.conf overwritten` / `dns-fight` | V2rayA DNS vs. MagicDNS | See [02-v2raya-dns-and-tailscale.md](02-v2raya-dns-and-tailscale.md) |
+| `/etc/resolv.conf overwritten` / `dns-fight` | V2rayA DNS vs. MagicDNS | See [v2raya-dns-and-tailscale.md](v2raya-dns-and-tailscale.md) |
 
 ## Persisting Interface Exclusions
 

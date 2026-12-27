@@ -58,7 +58,7 @@ ip rule list
 ip route show table local
 ```
 
-From a LAN client routed through the R6S (see [05-routeros-pbr-example.md](05-routeros-pbr-example.md)):
+From a LAN client routed through the R6S (see [routeros-pbr-example.md](../networking/routeros-pbr-example.md)):
 
 ```bash
 # Test HTTP/3 (QUIC over UDP 443) if your curl supports --http3-only

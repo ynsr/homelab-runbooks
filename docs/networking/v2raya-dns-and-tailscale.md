@@ -44,7 +44,7 @@ curl -sS 'https://dns.google/resolve?name=<host>.ts.net&type=A'
 curl -sS -x http://127.0.0.1:<port> --max-time 8 -i https://bogus.<tailnet>.ts.net/health
 ```
 
-Confirm actual external ingress with a remote client or by diffing `tailscale debug metrics` (see [03-tailscale-funnel-debugging.md](03-tailscale-funnel-debugging.md)).
+Confirm actual external ingress with a remote client or by diffing `tailscale debug metrics` (see [tailscale-funnel-debugging.md](tailscale-funnel-debugging.md)).
 
 ## Fixing `*.ts.net` Resolution in V2rayA
 

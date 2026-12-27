@@ -11,7 +11,7 @@ flowchart LR
     R --> W["Upstream Proxy / Direct WAN"]
 ```
 
-For a copy-pasteable RouterOS 7.24 setup (same subnet with `srcnat` masquerade and Netwatch failover), see [05-routeros-pbr-example.md](05-routeros-pbr-example.md). For UDP/QUIC forwarding, see [06-v2raya-tproxy-and-udp.md](06-v2raya-tproxy-and-udp.md).
+For a copy-pasteable RouterOS 7.24 setup (same subnet with `srcnat` masquerade and Netwatch failover), see [routeros-pbr-example.md](routeros-pbr-example.md). For UDP/QUIC forwarding, see [v2raya-tproxy-and-udp.md](../proxy/v2raya-tproxy-and-udp.md).
 
 ## Deployment Options
 
@@ -50,5 +50,5 @@ Use a dedicated, Ethernet-connected Linux box on its own VLAN/subnet for anythin
 | **Asymmetric routing** | On a flat L2 subnet, packets go `client -> MikroTik -> V2rayA -> client`; MikroTik conntrack drops return traffic or sends ICMP redirects | Put the V2rayA host in a dedicated VLAN/subnet, or SNAT traffic directed to `<v2raya-lan-ip>` |
 | **Single point of failure** | Laptop sleep, reboot, or V2rayA crash blackholes all PBR-routed clients | Run on a dedicated always-on host and configure `check-gateway=ping` / Netwatch failover |
 | **UDP / QUIC / VPN breakage** | V2rayA `redirect` mode handles TCP (and port `53` DNS) only; UDP (QUIC/HTTP3, VoIP, gaming, WireGuard, Tailscale DERP/STUN) bypasses or breaks | Switch V2rayA to `tproxy` mode where kernel/routing support allows |
-| **LAN-wide DNS breakage** | Forwarding LAN DNS to V2rayA `:52353` propagates any split-DNS or upstream resolver failure to every device | Validate upstream resolvers and keep internal/VPN domains off hijack paths (see [02-v2raya-dns-and-tailscale.md](02-v2raya-dns-and-tailscale.md)) |
+| **LAN-wide DNS breakage** | Forwarding LAN DNS to V2rayA `:52353` propagates any split-DNS or upstream resolver failure to every device | Validate upstream resolvers and keep internal/VPN domains off hijack paths (see [v2raya-dns-and-tailscale.md](v2raya-dns-and-tailscale.md)) |
 | **Security exposure** | Exposing `:2017` and local proxy ports lets any LAN host reconfigure V2rayA or pivot through it | Firewall `:2017` and explicit proxy ports to admin/trusted IPs only |

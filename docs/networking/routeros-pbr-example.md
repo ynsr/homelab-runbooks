@@ -105,8 +105,8 @@ Safe to apply while the R6S is disconnected—Netwatch keeps the `mark-routing` 
 3. In the V2rayA Web UI:
    - Enable **Share in LAN / Transparent Proxy**.
    - Leave DNS settings untouched.
-   - Exclude `tailscale*`, `wg*`, and `tun*` interfaces if used on the R6S (see [03-tailscale-funnel-debugging.md](03-tailscale-funnel-debugging.md)).
-   - For UDP/QUIC forwarding, see [06-v2raya-tproxy-and-udp.md](06-v2raya-tproxy-and-udp.md).
+   - Exclude `tailscale*`, `wg*`, and `tun*` interfaces if used on the R6S (see [tailscale-funnel-debugging.md](tailscale-funnel-debugging.md)).
+   - For UDP/QUIC forwarding, see [v2raya-tproxy-and-udp.md](../proxy/v2raya-tproxy-and-udp.md).
 
 ## Bring-Up & Verification Checklist
 
